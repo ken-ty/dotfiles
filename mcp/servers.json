@@ -2,7 +2,9 @@
   "$comment": [
     "Claude Code に繋ぐ MCP サーバの宣言。install.sh がこれを読んで配線する。",
     "秘密の実値は絶対に書かない。Keychain のサービス名を secrets に書き、",
-    "args の中で security find-generic-password を使って実行時に解決する。"
+    "args の中で security find-generic-password を使って実行時に解決する。",
+    "npx は実行ファイルの場所の解決だけに使い、本体は exec で起動する。",
+    "npx のまま起動すると npm の親プロセスがセッションごとに残り、メモリを食う。"
   ],
 
   "user": [
@@ -11,8 +13,11 @@
       "note": "freee 会計 / 人事労務 API。初回のみブラウザで OAuth。",
       "config": {
         "type": "stdio",
-        "command": "npx",
-        "args": ["freee-mcp"]
+        "command": "sh",
+        "args": [
+          "-c",
+          "bin=$(npx -y -p freee-mcp -c 'command -v freee-mcp') && exec \"$bin\""
+        ]
       }
     },
     {
@@ -24,7 +29,7 @@
         "command": "sh",
         "args": [
           "-c",
-          "CHATWORK_API_TOKEN=$(security find-generic-password -a \"$USER\" -s CHATWORK_API_TOKEN -w) exec npx -y @chatwork/mcp-server"
+          "bin=$(npx -y -p @chatwork/mcp-server -c 'command -v mcp-server') && CHATWORK_API_TOKEN=$(security find-generic-password -a \"$USER\" -s CHATWORK_API_TOKEN -w) exec \"$bin\""
         ]
       }
     }
