@@ -253,5 +253,6 @@
   "js/ts.updateImportsOnFileMove.enabled": "always",
   // Remote (devcontainer/ssh) のポート転送は出力とプロセスの両方から拾う
   "remote.autoForwardPortsSource": "hybrid",
-  "claudeCode.hideOnboarding": true
+  "claudeCode.hideOnboarding": true,
+  "claudeCode.newLook": true
 }
